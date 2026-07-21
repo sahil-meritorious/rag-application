@@ -1,0 +1,43 @@
+# Render service configuration for backend only
+
+# Service name
+type: web
+
+# Service name on Render
+name: basic-rag-backend
+
+# Environment
+evironment: production
+
+# Build command - for Python applications
+buildCommand: pip install -r requirements.txt
+
+# Start command
+startCommand: python agent.py
+
+# Environment variables
+envVars:
+  - key: PYTHONPATH
+    value: "/opt/render/project/src"
+  - key: FLASK_ENV
+    value: production
+
+# Ports
+ports:
+  - 5000
+
+# Additional settings
+deployOnPush: true
+
+# Database (if needed)
+# database:
+#   type: postgres
+#   plan: free
+
+# Health check (optional)
+# healthCheckPath: "/health"
+
+# Logs
+logs:
+  # Log level can be debug, info, warning, error
+  level: info
