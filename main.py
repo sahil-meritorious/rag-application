@@ -4,14 +4,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from telemetry import setup_telemetry
 from chat_route import router, UPLOAD_DIR
 from auth_route import router as auth_router
 from db import init_db
-
-from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
-
-from telemetry import tracer
 
 app = FastAPI()
 
@@ -32,9 +27,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-setup_telemetry()
-FastAPIInstrumentor.instrument_app(app)
 
 init_db()
 
