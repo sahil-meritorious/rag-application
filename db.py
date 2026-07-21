@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DB_URL = os.getenv("DATABASE_URL", "postgresql://sahil:sahil%21%40%23123@localhost:5432/rag")
+DB_URL = os.getenv("DATABASE_URL", "postgresql://superuser:LPnPI1hG9GQJXlkSQO1fJo33X2MD4xAj@dpg-d9fgch0k1i2s73fgrcp0-a.virginia-postgres.render.com/rag_k576")
 
 
 def get_db_connection():
