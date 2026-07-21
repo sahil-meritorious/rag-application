@@ -22,6 +22,7 @@ app.add_middleware(
         "http://127.0.0.1:51332",  # Your specific origin
         "http://localhost:51320",  # Your specific origin
         "http://127.0.0.1:51320",  # Your specific origin
+        "https://chat-app-nzx2.onrender.com/",
     ],
     allow_credentials=True,
     allow_methods=["*"],
